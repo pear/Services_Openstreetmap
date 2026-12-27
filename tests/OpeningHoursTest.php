@@ -74,6 +74,7 @@ class OpeningHoursTest extends PHPUnit\Framework\TestCase
     public function testSunriseSunset()
     {
         $oh = new Services_OpenStreetMap_OpeningHours('mo-su: sunrise-sunset');
+        $oh->setLat(33.5)->setLon(33.5);
         $this->assertFalse($oh->isOpen(strtotime('October 24 2012 23:00')));
         $this->assertFalse($oh->isOpen(strtotime('October 24 2012 03:00')));
     }
@@ -87,6 +88,7 @@ class OpeningHoursTest extends PHPUnit\Framework\TestCase
     public function testSunriseSunsetEveryDay()
     {
         $oh = new Services_OpenStreetMap_OpeningHours('sunrise-sunset');
+        $oh->setLat(33.5)->setLon(33.5);
         $this->assertFalse($oh->isOpen(strtotime('October 24 2012 23:00')));
     }
 
@@ -98,6 +100,7 @@ class OpeningHoursTest extends PHPUnit\Framework\TestCase
     public function testSunriseSunsetWithCalculatedOffsets()
     {
         $oh = new Services_OpenStreetMap_OpeningHours('mo-su: (sunrise + 00:45) - (sunset - 01:30)');
+        $oh->setLat(33.5)->setLon(33.5);
         $this->assertFalse($oh->isOpen(strtotime('October 24 2012 23:00')));
         $this->assertFalse($oh->isOpen(strtotime('October 24 2012 03:00')));
     }
@@ -109,9 +112,10 @@ class OpeningHoursTest extends PHPUnit\Framework\TestCase
      */
     public function testSunriseSunsetWithCalculatedOffset2()
     {
-        $oh = new Services_OpenStreetMap_OpeningHours('mo-su: (sunrise - 00:45) - (sunset + 01:30)');
+        $oh = new Services_OpenStreetMap_OpeningHours('mo-su: (sunrise - 00:45) - (sunset + 00:30)');
+        $oh->setLat(33.5)->setLon(33.5);
         $this->assertFalse($oh->isOpen(strtotime('October 24 2012 23:00')));
-        $this->assertFalse($oh->isOpen(strtotime('October 24 2012 03:00')));
+        $this->assertFalse($oh->isOpen(strtotime('October 24 2012 02:20')));
     }
 
     /**

@@ -46,7 +46,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $minVersion = null;
+    protected ?float $minVersion = null;
 
     /**
      * Maximum version of the OSM API that is supported.
@@ -55,7 +55,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $maxVersion = null;
+    protected ?float $maxVersion = null;
 
     /**
      * Timeout, in seconds.
@@ -64,7 +64,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $timeout = null;
+    protected ?int $timeout = null;
 
     /**
      * Number of elements allowed per changeset
@@ -73,7 +73,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $changesetMaximumElements = null;
+    protected ?int $changesetMaximumElements = null;
 
     /**
      * Maximum number of nodes per way.
@@ -82,7 +82,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $waynodesMaximum = null;
+    protected ?int $waynodesMaximum = null;
 
     /**
      * Number of tracepoints per way.
@@ -91,7 +91,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $tracepointsPerPage = null;
+    protected ?int $tracepointsPerPage = null;
 
     /**
      * Max size of area that can be downloaded in one request.
@@ -100,14 +100,14 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $areaMaximum = null;
+    protected ?float $areaMaximum = null;
 
     /**
      * Max size of area in relation to notes
      *
      * @var mixed
      */
-    protected $noteAreaMaximum = null;
+    protected ?int $noteAreaMaximum = null;
 
     /**
      * Status of Database server: online, readonly or offline.
@@ -116,7 +116,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $databaseStatus = null;
+    protected ?string $databaseStatus = null;
 
     /**
      * Status of API server: online, readonly or offline.
@@ -125,7 +125,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $apiStatus = null;
+    protected ?string $apiStatus = null;
 
     /**
      * Status of GPX server: online, readonly or offline.
@@ -134,7 +134,7 @@ class Services_OpenStreetMap_Config
      *
      * @internal
      */
-    protected $gpxStatus = null;
+    protected ?string $gpxStatus = null;
 
     /**
      * Default config settings
@@ -212,7 +212,7 @@ class Services_OpenStreetMap_Config
      * @throws Services_OpenStreetMap_InvalidArgumentException If the parameter
      *                                                         is unknown
      */
-    public function getValue(string $name = null)
+    public function getValue(?string $name = null)
     {
         if ($name === null) {
             return $this->config;
@@ -376,10 +376,10 @@ class Services_OpenStreetMap_Config
         $this->config['server'] = $server;
         $this->areaMaximum = $details['areaMaximum'];
         $this->changesetMaximumElements = $details['changesetMaximumElements'];
-        $this->databaseStatus = $details['databaseStatus'];
+        $this->databaseStatus = Services_OpenStreetMap_Status::tryFrom($details['databaseStatus'])->value ?? null;
         $this->generator = $details['generator'];
-        $this->apiStatus = $details['apiStatus'];
-        $this->gpxStatus = $details['gpxStatus'];
+        $this->apiStatus = Services_OpenStreetMap_Status::tryFrom($details['apiStatus'])->value ?? null;
+        $this->gpxStatus = Services_OpenStreetMap_Status::tryFrom($details['gpxStatus'])->value ?? null;
         $this->maxVersion = $details['maxVersion'];
         $this->minVersion = $details['minVersion'];
         $this->noteAreaMaximum = $details['noteAreaMaximum'];
@@ -413,7 +413,7 @@ class Services_OpenStreetMap_Config
      *
      * @return Services_OpenStreetMap_Config
      */
-    public function setPasswordfile(string $file, string $user = null): Services_OpenStreetMap_Config
+    public function setPasswordfile(string $file, ?string $user = null): Services_OpenStreetMap_Config
     {
         if ($user === null) {
             $user = $this->config['user'];
@@ -608,7 +608,7 @@ class Services_OpenStreetMap_Config
      */
     public function getDatabaseStatus():?string
     {
-        return $this->databaseStatus;
+        return $this->databaseStatus ?? null;
     }
 
     /**
@@ -618,7 +618,7 @@ class Services_OpenStreetMap_Config
      */
     public function getApiStatus():?string
     {
-        return $this->apiStatus;
+        return $this->apiStatus ?? null;
     }
 
     /**
@@ -628,7 +628,7 @@ class Services_OpenStreetMap_Config
      */
     public function getGpxStatus():?string
     {
-        return $this->gpxStatus;
+        return $this->gpxStatus ?? null;
     }
 
     /**

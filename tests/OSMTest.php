@@ -290,11 +290,11 @@ class OSMTest extends PHPUnit\Framework\TestCase
 
         $tags = [];
         foreach ($results as $result) {
-            $tags[] = $result->getTags();
+            $a = $result->getTags();
+            $tags[] = $a;
         }
 
         $this->assertEquals(
-            $tags,
             [
                 0 => [
                     'addr:city' => 'Nenagh',
@@ -388,7 +388,8 @@ class OSMTest extends PHPUnit\Framework\TestCase
                     'opening_hours' => 'Mo-Sa 09:15-18:00',
                     'phone' => '+3536742775',
                 ],
-            ]
+            ],
+            $tags
         );
     }
 

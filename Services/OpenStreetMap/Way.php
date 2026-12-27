@@ -70,10 +70,10 @@ class Services_OpenStreetMap_Way extends Services_OpenStreetMap_Object
         } else {
             $nodes = $this->nodes;
         }
-        if (count($nodes) == 1) {
+        if (count($nodes) === 1) {
             $closed = false;
         } else {
-            $closed = ($nodes[0]) == ($nodes[count($nodes) - 1]);
+            $closed = ($nodes[0]) === ($nodes[count($nodes) - 1]);
         }
         return $closed;
     }

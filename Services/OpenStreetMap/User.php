@@ -51,7 +51,7 @@ class Services_OpenStreetMap_User
      *
      * @var string
      */
-    protected $xml = null;
+    protected ?string $xml = null;
 
     /**
      * Object based on xml for user
@@ -442,6 +442,7 @@ class Services_OpenStreetMap_User
                 $doc = $v;
             }
         }
+        // @fixme: Replace with OAUTH2 authentication
         try {
             $response = $this->getTransport()->getResponse(
                 $url,

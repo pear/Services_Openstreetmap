@@ -110,11 +110,11 @@ class Services_OpenStreetMap_Transport_HTTP
     public function getResponse(
         string $url,
         string $method = HTTP_Request2::METHOD_GET,
-        string $user = null,
-        string $password = null,
-        string $body = null,
-        array $post_data = null,
-        array $headers = null
+        ?string $user = null,
+        ?string $password = null,
+        ?string $body = null,
+        ?array $post_data = null,
+        ?array $headers = null
     ): \HTTP_Request2_Response {
         $response = null;
         $eMsg = null;
@@ -248,8 +248,8 @@ class Services_OpenStreetMap_Transport_HTTP
     public function getObject(
         string $type,
         string $id,
-        string $version = null,
-        string $append = null
+        ?string $version = null,
+        ?string $append = null
     ): ?Services_OpenStreetMap_Object {
         /*
         if (!in_array($type, $this->elements)) {

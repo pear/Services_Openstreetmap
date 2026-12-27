@@ -67,14 +67,14 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
      *
      * @var string|null
      */
-    protected $id = null;
+    protected ?string $id = null;
 
     /**
      * The OsmChange XML for this changeset.
      *
      * @var string|null
      */
-    protected $osmChangeXml = null;
+    protected ?string $osmChangeXml = null;
 
     /**
      * Used to keep track of Id updates.
@@ -173,11 +173,10 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
     {
         if (isset($this->tags[$key])) {
             return $this->tags[$key];
-        } else {
-            return null;
         }
+        return null;
     }
-    
+
     /**
      * Begin changeset transaction.
      *
@@ -194,7 +193,7 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
         $this->members = [];
         $this->open = true;
         $configObj = $this->getConfig();
-        if ($message == '') {
+        if ($message === '') {
             $message = $this->message;
         }
         $userAgent = $configObj->getValue('User-Agent');
@@ -207,7 +206,7 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
         $tags = $this->getTags();
         foreach ($tags as $key => $value) {
             $doc .=  '<tag k="' . $key . '" v="' . $value . '"/>';
-        }      
+        }
         $doc .= '</changeset></osm>';
         $url = $configObj->getValue('server')
             . 'api/'
@@ -216,7 +215,7 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
         $user = $configObj->getValue('user');
         $password = $configObj->getValue('password');
         /* Oauth2 Field */
-        $oauth2_token = $configObj->getValue('oauth2_token');        
+        $oauth2_token = $configObj->getValue('oauth2_token');
         /* Oauth1 Fields */
         $oauth_consumer_key = $configObj->getValue('oauth_consumer_key');
         $oauth_token = $configObj->getValue('oauth_token');
@@ -495,7 +494,6 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
     private function _uploadWithOauth2($url, $oauth2_token)
     {
         if (!empty($oauth2_token)) {
-            
             $response = $this->getTransport()->getResponse(
                 $url,
                 HTTP_Request2::METHOD_POST,
@@ -513,7 +511,7 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
         }
         return null;
     }
-            
+
     /**
      * Upload changeset via Oauth details
      *
@@ -618,7 +616,6 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
     private function _closeWithOauth2($url, $oauth2_token)
     {
         if (!empty($oauth2_token)) {
-     
             $response = $this->getTransport()->getResponse(
                 $url,
                 HTTP_Request2::METHOD_PUT,
@@ -635,7 +632,7 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
         }
         return null;
     }
-    
+
     /**
      * Close uploaded changeset with Oauth details
      *
@@ -772,7 +769,7 @@ class Services_OpenStreetMap_Changeset extends Services_OpenStreetMap_Object
     {
         $attribs = $this->getAttributes();
         if ($attribs !== null) {
-            return $attribs->open == 'true';
+            return $attribs->open === 'true';
         }
         return $this->open;
     }

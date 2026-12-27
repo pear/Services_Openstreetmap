@@ -32,21 +32,21 @@ class Services_OpenStreetMap_API_V06
      *
      * @internal
      */
-    protected $elements = ['changeset', 'node', 'relation', 'way'];
+    protected array $elements = ['changeset', 'node', 'relation', 'way'];
 
     /**
      * Transport
      *
      * @var Services_OpenStreetMap_Transport
      */
-    protected $transport = null;
+    protected ?Services_OpenStreetMap_Transport $transport = null;
 
     /**
      * Config object, contains setting on how to interact with API Endpoint
      *
      * @var Services_OpenStreetMap_Config $config
      */
-    protected $config = null;
+    protected ?Services_OpenStreetMap_Config $config = null;
 
     /**
      * Counter for assigning IDs to [newly] created objects.
@@ -55,7 +55,7 @@ class Services_OpenStreetMap_API_V06
      *
      * @internal
      */
-    protected $newId = -1;
+    protected int $newId = -1;
 
     /**
      * Set Config object
@@ -297,6 +297,7 @@ XML;
             . '/user/details';
         $user = $configObj['user'];
         $password = $configObj['password'];
+        // @fixme: Replace with OAUTH2 authentication
         try {
             $response = $this->getTransport()->getResponse(
                 $url,
@@ -392,7 +393,7 @@ XML;
      * @return Services_OpenStreetMap_Object
      * @throws Services_OpenStreetMap_Exception
      */
-    public function getWay($wayID, $version = null): Services_OpenStreetMap_Object
+    public function getWay(string $wayID, ?string $version = null): Services_OpenStreetMap_Object
     {
         $way = $this->getTransport()->getObject('way', $wayID, $version);
         if ($way !== false) {
@@ -414,7 +415,7 @@ XML;
      * @note:  do a similary getRelationFull method also
      * @throws Services_OpenStreetMap_Exception
      */
-    public function getWayFull($wayID, $version): Services_OpenStreetMap_Way
+    public function getWayFull(string $wayID, string $version): Services_OpenStreetMap_Way
     {
         if (!is_numeric($version)) {
             throw new Services_OpenStreetMap_RuntimeException("Invalid version");
@@ -459,12 +460,12 @@ XML;
      * </code>
      *
      * @param string $nodeID  nodeID
-     * @param mixed  $version [optional] version of node
+     * @param ?string $version [optional] version of node
      *
      * @return Services_OpenStreetMap_Node|false
      * @throws Services_OpenStreetMap_Exception
      */
-    public function getNode(string $nodeID, $version = null)
+    public function getNode(string $nodeID, ?string $version = null)
     {
         $node = $this->getTransport()->getObject('node', $nodeID, $version);
         if ($node !== null) {
@@ -628,6 +629,7 @@ XML;
             . $configObj['api_version']
             . '/permissions';
         try {
+            // @fixme: Replace with OAUTH2 authentication
             $response = $this->getTransport()->getResponse(
                 $url,
                 HTTP_Request2::METHOD_GET,

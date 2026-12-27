@@ -31,6 +31,9 @@ class Services_OpenStreetMap_OpeningHours
      */
     protected $value;
 
+    protected float $lat = 0;
+    protected float $lon = 0;
+
     /**
      * Constructor
      *
@@ -39,6 +42,76 @@ class Services_OpenStreetMap_OpeningHours
     public function __construct(string $value = null)
     {
         $this->value = $value;
+    }
+
+    /**
+     * Set the Latitude of the note
+     *
+     * Latitude may range from -180 to 180 degrees.
+     *
+     * <code>
+     * $openinghours->setLat($lat)->setLon($lon);
+     * </code>
+     *
+     * @param float $value Latitude (-180 < y < 180)
+     *
+     * @return Services_OpenStreetMap_OpeningHours
+     * @throws Services_OpenStreetMap_InvalidArgumentException
+     */
+    public function setLat(float $value): Services_OpenStreetMap_OpeningHours
+    {
+        if (!is_numeric($value)) {
+            throw new Services_OpenStreetMap_InvalidArgumentException(
+                'Latitude must be numeric'
+            );
+        }
+        if ($value < -180) {
+            throw new Services_OpenStreetMap_InvalidArgumentException(
+                'Latitude can\'t be less than -180'
+            );
+        }
+        if ($value > 180) {
+            throw new Services_OpenStreetMap_InvalidArgumentException(
+                'Latitude can\'t be greater than 180'
+            );
+        }
+        $this->lat = $value;
+        return $this;
+    }
+
+    /**
+     * Set the Longitude of the note
+     *
+     * Longitude may range from -90 to 90 degrees.
+     *
+     * <code>
+     * $note->setLat($lat)->setLon($lon);
+     * </code>
+     *
+     * @param float $value Longitude (-90 < x < 90)
+     *
+     * @return Services_OpenStreetMap_OpeningHours
+     * @throws Services_OpenStreetMap_InvalidArgumentException
+     */
+    public function setLon(float $value): Services_OpenStreetMap_OpeningHours
+    {
+        if (!is_numeric($value)) {
+            throw new Services_OpenStreetMap_InvalidArgumentException(
+                'Longitude must be numeric'
+            );
+        }
+        if ($value < -90) {
+            throw new Services_OpenStreetMap_InvalidArgumentException(
+                'Longitude can\'t be less than -90'
+            );
+        }
+        if ($value > 90) {
+            throw new Services_OpenStreetMap_InvalidArgumentException(
+                'Longitude can\'t be greater than 90'
+            );
+        }
+        $this->lon = $value;
+        return $this;
     }
 
     /**
@@ -386,8 +459,11 @@ class Services_OpenStreetMap_OpeningHours
      */
     private function _isBetweenSunriseAndSunset($time): bool
     {
-        $start = $this->_startTime(date_sunrise($time));
-        $end = $this->_endTime(date_sunset($time));
+        $info = date_sun_info($time, $this->lat, $this->lon);
+        $sunrise = gmdate("H:m", $info['sunrise']);
+        $sunset = gmdate("H:m", $info['sunset']);
+        $start = $this->_startTime($sunrise);
+        $end = $this->_endTime($sunset);
         $d = getdate($time);
         $ctime = $d['hours'] * 60 + $d['minutes'];
         return ($ctime >= $start && $ctime <= $end);
@@ -427,10 +503,13 @@ class Services_OpenStreetMap_OpeningHours
                 $term2minutes = -$term2minutes;
             }
         }
-        $start = $this->_startTime(date_sunrise($time));
+        $info = date_sun_info($time, $this->lat, $this->lon);
+        $sunrise = gmdate("H:m", $info['sunrise']);
+        $sunset = gmdate("H:m", $info['sunset']);
+        $start = $this->_startTime($sunrise);
 
         $start += $term1minutes;
-        $end = $this->_endTime(date_sunset($time));
+        $end = $this->_endTime($sunset);
         $end += $term2minutes;
         $d = getdate($time);
         $ctime = $d['hours'] * 60 + $d['minutes'];

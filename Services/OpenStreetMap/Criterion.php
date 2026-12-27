@@ -181,7 +181,8 @@ class Services_OpenStreetMap_Criterion
                     'Invalid time value'
                 );
             }
-            $after = gmstrftime('%Y-%m-%dT%H:%M:%SZ', $time);
+            $after = gmdate('Y-m-d\TH:i:s\Z', $time);
+
         }
         if (isset($args[2])) {
             $before = $args[2];
@@ -191,7 +192,7 @@ class Services_OpenStreetMap_Criterion
                     'Invalid time value'
                 );
             }
-            $before = gmstrftime('%Y-%m-%dT%H:%M:%SZ', $time);
+            $before = gmdate('Y-m-d\TH:i:s\Z', $time);
         }
         return $before !== null ? "{$after},{$before}" : $after;
     }

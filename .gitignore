@@ -1,5 +1,6 @@
 *~
 .idea/*
+.phpunit.result.cache
 tags
 coverage.db
 coverage.xml

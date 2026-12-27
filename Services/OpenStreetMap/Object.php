@@ -31,7 +31,7 @@ class Services_OpenStreetMap_Object
      *
      * @var string|null
      */
-    protected $xml = null;
+    protected ?string $xml = null;
 
     /**
      * Array of tags in key/value format
@@ -45,7 +45,7 @@ class Services_OpenStreetMap_Object
      *
      * @var string|null
      */
-    protected $id = null;
+    protected ?string $id = null;
 
     /**
      * Transport object
@@ -103,7 +103,7 @@ class Services_OpenStreetMap_Object
      */
     public function getXml(): string
     {
-        return $this->xml;
+        return '' . $this->xml;
     }
 
     /**
@@ -117,7 +117,7 @@ class Services_OpenStreetMap_Object
     {
         $changeXML = $this->getOsmChangeXml();
         if ($changeXML === null) {
-            return '' . $this->getXml();
+            return $this->getXml();
         } else {
             return $changeXML;
         }
@@ -344,10 +344,7 @@ class Services_OpenStreetMap_Object
         if ($this->obj === null) {
             return null;
         }
-        if ($this->obj[0] === null) {
-            return null;
-        }
-        return $this->obj[0]->attributes();
+        return $this->obj[0]->attributes() ?? null;
     }
 
     /**
@@ -371,11 +368,7 @@ class Services_OpenStreetMap_Object
      */
     public function getTag(string $key): ?string
     {
-        if (isset($this->tags[$key])) {
-            return $this->tags[$key];
-        } else {
-            return null;
-        }
+        return $this->tags[$key] ?? null;
     }
 
     /**

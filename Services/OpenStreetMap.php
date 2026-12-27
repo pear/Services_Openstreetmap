@@ -51,7 +51,7 @@ class Services_OpenStreetMap
      *
      * @internal
      */
-    protected $xml = null;
+    protected ?string $xml = null;
 
     /**
      * API Object
@@ -127,14 +127,18 @@ class Services_OpenStreetMap
      * file_put_contents("area_covered.osm", $osm->getXML());
      * </code>
      *
-     * @param mixed $minLat min Latitude
-     * @param mixed $minLon min Longitude
-     * @param mixed $maxLat max Latitude
-     * @param mixed $maxLon max Longitude
+     * @param string $minLat min Latitude
+     * @param string $minLon min Longitude
+     * @param string $maxLat max Latitude
+     * @param string $maxLon max Longitude
      *
      * @return array
      */
-    public function bboxToMinMax($minLat, $minLon, $maxLat, $maxLon): array
+    public function bboxToMinMax(
+        string $minLat,
+        string $minLon,
+        string $maxLat,
+        string $maxLon): array
     {
         return [$minLon, $minLat, $maxLon, $maxLat];
     }
@@ -342,7 +346,7 @@ class Services_OpenStreetMap
         $results = [];
 
         $xmlElement = simplexml_load_string($this->xml);
-        if (!$xmlElement) {
+        if ($xmlElement === false) {
             return [];
         }
         foreach ($criteria as $key => $value) {
@@ -359,6 +363,7 @@ class Services_OpenStreetMap
                 );
             }
         }
+
         return $results;
     }
 
@@ -399,14 +404,16 @@ class Services_OpenStreetMap
     ): array {
         $class = 'Services_OpenStreetMap_' . ucfirst(strtolower($type));
         $results = [];
+
         foreach ($node->tag as $tag) {
-            if ($tag['k'] == $key) {
-                if ($tag['v'] == $value) {
+            if ("{$tag['k']}" === $key) {
+                $tagValue = "{$tag['v']}";
+                if ($tagValue === $value) {
                     $results[] = $this->createObject($class, $node->saveXML());
                 } elseif ($value === '*') {
                     $results[] = $this->createObject($class, $node->saveXML());
-                } elseif (strpos($tag['v'], ';')) {
-                    $array = explode(';', $tag['v']);
+                } elseif (strpos($tagValue, ';')) {
+                    $array = explode(';', $tagValue);
                     if (in_array($value, $array)) {
                         $results[] = $this->createObject($class, $node->saveXML());
                     }

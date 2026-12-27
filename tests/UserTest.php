@@ -21,6 +21,8 @@ if (strstr($version, 'package_version')) {
 require_once 'Services/OpenStreetMap.php';
 
 require_once 'HTTP/Request2.php';
+require_once 'HTTP/Request2/Adapter.php';
+require_once 'HTTP/Request2/Response.php';
 require_once 'HTTP/Request2/Adapter/Mock.php';
 // Don't pull in file if using phpunit installed as a PHAR
 if (stream_resolve_include_path('PHPUnit/Framework/TestCase.php')) {

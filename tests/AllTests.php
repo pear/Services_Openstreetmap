@@ -60,7 +60,8 @@ class AllTests
      */
     public static function main()
     {
-        PHPUnit\TextUI\TestRunner::run(self::suite());
+        $runner = new PHPUnit\TextUI\TestRunner();
+        $runner->run(self::suite());
     }
 
     /**

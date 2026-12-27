@@ -33,6 +33,8 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      */
     protected $type = 'node';
 
+    protected $coordinates = null;
+
     /**
      * Latitude of node
      *
@@ -40,6 +42,9 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      */
     public function getLat(): float
     {
+        if ($this->coordinates !== null) {
+            return $this->coordinates->latitude;
+        }
         return (float) $this->getAttributes()->lat;
     }
 
@@ -50,6 +55,9 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      */
     public function getLon(): float
     {
+        if ($this->coordinates !== null) {
+            return $this->coordinates->longitude;
+        }
         return (float) $this->getAttributes()->lon;
     }
 
@@ -58,8 +66,12 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      *
      * Value must be in range of -90 to 90 degrees.
      *
+     * Deprecated, use setCoordinates
+     *
      * <code>
-     * $node->setLat($lat)->setLon($lon);
+     * $node->setLat($lat)->setLon($lon); // deprecated, use the following
+     * $coords = new Services_OpenStreetMap_Coordinates(43.202, 51.323);
+     * $node->setCoordinates($coords);
      * </code>
      *
      * @param float $value Latitude (-90 < y < 90)
@@ -67,6 +79,7 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      * @return Services_OpenStreetMap_Node
      * @throws Services_OpenStreetMap_InvalidArgumentException
      */
+    #[Deprecatedx]
     public function setLat(float $value): Services_OpenStreetMap_Node
     {
         if (!is_numeric($value)) {
@@ -84,6 +97,11 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
                 'Latitude can\'t be greater than 90'
             );
         }
+        if ($this->coordinates === null) {
+            $this->coordinates = new Services_OpenStreetMap_Coordinates(0, 0);
+        }
+        $this->coordinates->latitude = $value;
+
         return $this;
     }
 
@@ -93,7 +111,9 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      * Value must be in range of -180 to 180 degrees.
      *
      * <code>
-     * $node->setLat($lat)->setLon($lon);
+     * $node->setLat($lat)->setLon($lon); // deprecated, use the following
+     * $coords = new Services_OpenStreetMap_Coordinates(43.202, 51.323);
+     * $node->setCoordinates($coords);
      * </code>
      *
      * @param float $value Longitude (-180 < x < 180)
@@ -101,6 +121,7 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
      * @return Services_OpenStreetMap_Node
      * @throws Services_OpenStreetMap_InvalidArgumentException
      */
+    #[Deprecatedx]
     public function setLon(float $value): Services_OpenStreetMap_Node
     {
         if (!is_numeric($value)) {
@@ -118,7 +139,16 @@ class Services_OpenStreetMap_Node extends Services_OpenStreetMap_Object
                 'Longitude can\'t be greater than 180'
             );
         }
+        if ($this->coordinates === null) {
+            $this->coordinates = new Services_OpenStreetMap_Coordinates(0, 0);
+        }
+        $this->coordinates->longitude = $value;
         return $this;
+    }
+
+    public function setCoordinates($coordinates): Services_OpenStreetMap_Node
+    {
+        $this->coordinates = $coordinates;
     }
 
     /**

@@ -32,21 +32,21 @@ class Services_OpenStreetMap_Nominatim
      *
      * @var string
      */
-    protected $server = 'https://nominatim.openstreetmap.org/';
+    protected string $server = 'https://nominatim.openstreetmap.org/';
 
     /**
      * Format to perform queries in (xml|json|html). Defaults to 'xml'
      *
      * @var string
      */
-    protected $format = 'xml';
+    protected string $format = 'xml';
 
     /**
      * If 1, include a breakdown of the address into elements.
      *
      * @var int
      */
-    protected $addressdetails = 0;
+    protected int $addressdetails = 0;
 
     /**
      * Preferred language order. Standard rfc2616 string or a simple comma
@@ -54,7 +54,7 @@ class Services_OpenStreetMap_Nominatim
      *
      * @var string
      */
-    protected $accept_language = 'en';
+    protected string $accept_language = 'en';
 
     /**
      * Email address to be sent as a part of the query string, recommended to
@@ -62,14 +62,14 @@ class Services_OpenStreetMap_Nominatim
      *
      * @var string
      */
-    protected $email_address;
+    protected string $email_address = '';
 
     /**
      * Output polygon outlines for items found.
      *
      * @var null|boolean
      */
-    protected $polygon;
+    protected ?bool $polygon = null;
 
     /**
      * The preferred area to find search results
@@ -77,42 +77,42 @@ class Services_OpenStreetMap_Nominatim
      *
      * @var null|string
      */
-    protected $viewbox;
+    protected ?string $viewbox = null;
 
     /**
      * If true, restrict results to those within the bounding box/view box.
      *
      * @var null|boolean
      */
-    protected $bounded;
+    protected ?bool $bounded = null;
 
     /**
      * Remove duplicates?
      *
      * @var null|boolean
      */
-    protected $dedupe;
+    protected ?bool $dedupe = null;
 
     /**
      * Maximum number of entries to retrieve.
      *
      * @var int
      */
-    protected $limit;
+    protected int $limit;
 
     /**
      * CSVs of valid country codes to restrict search to.
      *
      * @var string|null
      */
-    protected $countryCodes;
+    protected ?string $countryCodes = null;
 
     /**
      * The transport to use
      *
      * @var Services_OpenStreetMap_Transport
      */
-    protected $transport;
+    protected Services_OpenStreetMap_Transport $transport;
 
     /**
      * Constructor
@@ -253,14 +253,10 @@ class Services_OpenStreetMap_Nominatim
      */
     public function setFormat(string $format): Services_OpenStreetMap_Nominatim
     {
-        switch ($format) {
-        case 'html':
-        case 'json':
-        case 'jsonv2':
-        case 'xml':
-            $this->format = $format;
-            break;
-        default:
+        try {
+            $enum = Services_OpenStreetMap_Nominatim_Format::from($format);
+            $this->format = $enum->value;
+        } catch(ValueError $ex) {
             throw new Services_OpenStreetMap_RuntimeException(
                 sprintf('Unrecognised format (%s)', $format)
             );
